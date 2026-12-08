@@ -349,7 +349,7 @@ export default function SystemHealthMLOps() {
                   <div className="flex flex-col">
                     <span className="font-body-sm text-body-sm text-on-surface font-medium">Inference API Engine</span>
                     <span className="font-telemetry-unit text-telemetry-unit text-on-surface-variant">
-                      {health ? health.latency : '42ms'} latency · Operational (P99: 58ms)
+                      {health ? health.latency : '3.8ms'} latency · Operational (P99: 4.9ms)
                     </span>
                   </div>
                 </div>

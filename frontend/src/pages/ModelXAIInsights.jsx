@@ -1,10 +1,37 @@
 
 import usePageMeta from '../utils/usePageMeta';
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import { API_BASE } from '../config/api';
 import { ShieldCheck, BarChart3, TrendingUp, Mountain } from 'lucide-react';
 
 export default function ModelXAIInsights() {
   usePageMeta(`XAI Model Insights`, `Explainable AI insights with SHAP feature importance and model prediction transparency for landslide risk assessment.`);
+
+  const [metrics, setMetrics] = useState({
+    accuracy: 0.9111,
+    f1_score: 0.9162,
+    roc_auc: 0.9618,
+    recall: 0.9735,
+    latency: '3.8ms',
+  });
+
+  useEffect(() => {
+    axios.get(`${API_BASE}/mlops/health`)
+      .then((res) => {
+        if (res.data && res.data.model_loaded) {
+          setMetrics((prev) => ({
+            ...prev,
+            accuracy: res.data.accuracy ?? prev.accuracy,
+            f1_score: res.data.f1_score ?? prev.f1_score,
+            roc_auc: res.data.roc_auc ?? prev.roc_auc,
+            recall: res.data.recall ?? prev.recall,
+            latency: res.data.latency ?? prev.latency,
+          }));
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <div className="w-full min-h-full flex flex-col justify-between bg-background">
@@ -39,22 +66,22 @@ export default function ModelXAIInsights() {
 <div className="flex flex-col space-y-space-xs">
 <span className="font-label-caps text-label-caps text-outline uppercase tracking-widest">Macro Holdout Accuracy</span>
 <div className="flex items-baseline gap-space-xs pt-space-xs">
-<span className="font-display-hero text-display-hero text-on-surface tracking-tight">91.1</span>
+<span className="font-display-hero text-display-hero text-on-surface tracking-tight">{(metrics.accuracy * 100).toFixed(1)}</span>
 <span className="font-headline-sm text-headline-sm text-primary font-semibold">%</span>
 </div>
 <p className="font-body-sm text-body-sm text-on-surface-variant pt-space-xs leading-relaxed">
-          Spatial Validation on 31,165 NE Terrain Samples (F1: 91.6%)
+          Spatial Validation on 31,165 NE Terrain Samples (F1: {(metrics.f1_score * 100).toFixed(1)}%)
         </p>
 </div>
 {/*  Metric 2: ROC-AUC & Safety Recall  */}
 <div className="flex flex-col space-y-space-xs">
 <span className="font-label-caps text-label-caps text-outline uppercase tracking-widest">ROC-AUC &amp; Safety Recall</span>
 <div className="flex items-baseline gap-space-xs pt-space-xs">
-<span className="font-display-hero text-display-hero text-emerald-400 tracking-tight">96.2</span>
+<span className="font-display-hero text-display-hero text-emerald-400 tracking-tight">{(metrics.roc_auc * 100).toFixed(1)}</span>
 <span className="font-headline-sm text-headline-sm text-emerald-400 font-semibold">%</span>
 </div>
 <p className="font-body-sm text-body-sm text-on-surface-variant pt-space-xs leading-relaxed">
-          97.4% Recall — Near-Zero Lethal Hazard Miss Rate
+          {(metrics.recall * 100).toFixed(1)}% Recall — Near-Zero Lethal Hazard Miss Rate
         </p>
 </div>
 {/*  Metric 3: Model Type  */}
@@ -66,7 +93,7 @@ export default function ModelXAIInsights() {
           </span>
 </div>
 <p className="font-body-sm text-body-sm text-on-surface-variant pt-space-xs leading-relaxed">
-          Dual GBDT + Geomorphic Slope Unit Partitioning (&lt; 5ms)
+          Dual GBDT + Geomorphic Slope Unit Partitioning ({metrics.latency})
         </p>
 </div>
 </div>

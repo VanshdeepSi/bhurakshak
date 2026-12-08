@@ -999,7 +999,7 @@ Generated autonomously by BhuRakshak AI Multi-Hazard Predictive Engine v3.8.
                 </div>
 
                 <p className="text-xs text-on-surface-variant mb-6 leading-relaxed">
-                  48-Hour Calibrated Slope Instability Projection (Threshold: {profile.threshold}) · Confidence 94.2% via ResNet-LSTM Temporal Ensemble.
+                  48-Hour Calibrated Slope Instability Projection (Threshold: {profile.threshold}) · Confidence 96.2% ROC-AUC via Dual Champion (LightGBM + XGBoost) Engine.
                 </p>
               </div>
 
